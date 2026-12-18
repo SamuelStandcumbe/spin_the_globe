@@ -19,15 +19,13 @@
                 if (!res.ok) throw new Error("HTTP " + res.status);
                 return res.text();
             })
-            .then(function (html) {
-                var fresh = new DOMParser().parseFromString(html, "text/html");
-                document.querySelectorAll("[data-live]").forEach(function (part) {
-                    var match = fresh.querySelector('[data-live="' + part.dataset.live + '"]');
-                    // only swap if it actually changed, so nothing flickers
-                    if (match && match.innerHTML !== part.innerHTML) {
-                        part.innerHTML = match.innerHTML;
-                    }
-                });
+            .then(function (res) {
+                if (res.status === 404) {          // removed from the group (or it was deleted)
+                    location.href = "/groups";
+                    throw new Error("gone");
+                }
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                return res.text();
             })
             .catch(function () { /* offline or logged out: keep what's on screen */ });
     }

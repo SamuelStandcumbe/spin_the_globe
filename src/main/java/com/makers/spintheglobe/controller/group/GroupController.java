@@ -135,4 +135,14 @@ public class GroupController {
                 group.getOwner().getUsername() + " is now the owner.");
         return "redirect:/groups/" + id;
     }
+
+    @PostMapping("/groups/{id}/remove")
+    public String removeMember(@PathVariable Long id, @RequestParam Long memberId,
+                               @AuthenticationPrincipal OidcUser oidcUser,
+                               RedirectAttributes redirectAttributes) {
+        User removed = groupService.removeMember(id, userService.getCurrentUser(oidcUser), memberId);
+        redirectAttributes.addFlashAttribute("groupMessage",
+                removed.getUsername() + " was removed from the group.");
+        return "redirect:/groups/" + id;
+    }
 }

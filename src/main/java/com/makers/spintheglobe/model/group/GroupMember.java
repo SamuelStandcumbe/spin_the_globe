@@ -33,4 +33,8 @@ public class GroupMember {
 
     @Column(name = "left_at")
     private LocalDateTime leftAt;
+
+    @ManyToOne
+    @JoinColumn(name = "removed_by")
+    private User removedBy;   // null if they left by themselves
 }
