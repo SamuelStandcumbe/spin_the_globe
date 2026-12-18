@@ -48,11 +48,9 @@ public class HolidayPickerTest {
 
     @AfterEach
     public void tearDown() {
-
         savesRepository.deleteAll(
                 savesRepository.findByUserIdOrderByCreatedAtDescIdDesc(
                         testUser.getId()));
-
         userRepository.delete(testUser);
 
 

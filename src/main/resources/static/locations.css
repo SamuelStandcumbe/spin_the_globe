@@ -1,0 +1,506 @@
+
+:root {
+    --paper: #f8f1e5;
+    --card: #fffaf1;
+    --ink: #2b2118;
+    --muted: #6c5c4b;
+    --rust: #d4572a;
+    --teal: #1f7a7a;
+    --line: #dfd1bd;
+    --shadow: 0 12px 32px rgba(43, 33, 24, 0.09);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.65;
+}
+
+/* HEADER */
+
+.site-header {
+    height: 68px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font-weight: bold;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 19px;
+}
+
+.back-link {
+    color: var(--teal);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* HERO */
+
+.hero {
+    height: min(650px, 75vh);
+    min-height: 440px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    color: white;
+}
+
+.hero-image,
+.hero-shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-image {
+    object-fit: cover;
+    opacity: 80%;
+}
+
+.hero-shade {
+    background: linear-gradient(
+            90deg,
+            rgba(20, 25, 28, 0.58),
+            rgba(20, 25, 28, 0.22),
+            rgba(20, 25, 28, 0.48)
+    );
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    padding: 30px;
+}
+
+.eyebrow {
+    font-size: 14px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    color: var(--rust);
+    margin: 0 0 12px;
+}
+
+.hero .eyebrow {
+    color: #ffecd3;
+}
+
+.hero h1 {
+    font-size: clamp(58px, 10vw, 112px);
+    line-height: 1;
+    margin: 0 0 18px;
+}
+
+.hero-subtitle {
+    font-size: 22px;
+    max-width: 650px;
+    margin: 0 auto 28px;
+}
+
+.primary-link {
+    display: inline-block;
+    background: var(--rust);
+    color: white;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 3px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.primary-link:hover {
+    background: #b94420;
+    transform: translateY(-2px);
+}
+
+/* NAVIGATION */
+
+.quick-nav {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: rgba(248, 241, 229, 0.96);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 15px;
+}
+
+.quick-nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.quick-nav a:hover {
+    color: var(--rust);
+}
+
+/* GENERAL SECTIONS */
+
+.section-wrap {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 82px 28px;
+}
+
+.intro {
+    text-align: center;
+    max-width: 900px;
+}
+
+.intro h2,
+.section-heading h2,
+.closing h2 {
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 1.1;
+    margin: 0 0 20px;
+}
+
+.intro > p:not(.eyebrow) {
+    max-width: 760px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.intro-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 34px;
+}
+
+.intro-facts div {
+    padding: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+}
+
+.intro-facts strong,
+.intro-facts span {
+    display: block;
+}
+
+.intro-facts strong {
+    color: var(--teal);
+    font-size: 13px;
+}
+
+.intro-facts span {
+    font-size: 14px;
+}
+
+.section-heading {
+    max-width: 720px;
+    margin-bottom: 34px;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
+}
+
+/* ATTRACTIONS */
+
+.place-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.place-card,
+.recommendation-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.place-card img,
+.recommendation-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.featured-place {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+}
+
+.featured-place img {
+    height: 100%;
+    min-height: 300px;
+}
+
+.card-copy {
+    padding: 22px;
+}
+
+.tag {
+    color: var(--teal);
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    font-weight: bold;
+}
+
+.card-copy h3,
+.food-list h3 {
+    font-size: 23px;
+    line-height: 1.2;
+    margin: 8px 0 10px;
+}
+
+.card-copy p,
+.food-list p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card-copy a,
+.food-list a,
+.plan-grid a {
+    color: var(--rust);
+    font-weight: bold;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.card-copy a:hover,
+.food-list a:hover,
+.plan-grid a:hover {
+    text-decoration: underline;
+}
+
+.price-note {
+    font-size: 12px !important;
+    color: var(--ink) !important;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+}
+
+/* TINTED SECTIONS */
+
+.tinted-section {
+    max-width: none;
+    background: #f0e6d5;
+    padding-left: max(28px, calc((100% - 1104px) / 2));
+    padding-right: max(28px, calc((100% - 1104px) / 2));
+}
+
+/* HOTELS */
+
+.recommendation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.recommendation-card img {
+    height: 190px;
+}
+
+.small-print {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+/* FOOD */
+
+.food-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 34px;
+}
+
+.food-photo {
+    position: relative;
+    min-height: 410px;
+    overflow: hidden;
+}
+
+.food-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+}
+
+.food-photo span {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    background: var(--paper);
+    padding: 10px 13px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.food-list article {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.food-list article:first-child {
+    padding-top: 0;
+}
+
+/* TRAVEL TIPS */
+
+.plan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.plan-grid article {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 25px;
+}
+
+.plan-icon {
+    font-size: 25px;
+}
+
+.plan-grid h3 {
+    font-size: 22px;
+    margin: 8px 0;
+}
+
+.plan-grid p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.tip-box {
+    margin-top: 24px;
+    padding: 22px 25px;
+    border-left: 4px solid var(--rust);
+    background: var(--card);
+}
+
+.tip-box p {
+    color: var(--muted);
+}
+
+/* CLOSING AND FOOTER */
+
+.closing {
+    text-align: center;
+    max-width: 760px;
+}
+
+.closing > p:not(.eyebrow) {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 24px 6%;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+    .place-grid,
+    .recommendation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .featured-place {
+        grid-column: span 2;
+    }
+
+    .food-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .site-header {
+        padding: 0 16px;
+    }
+
+    .brand {
+        font-size: 16px;
+    }
+
+    .quick-nav {
+        justify-content: flex-start;
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: 22px;
+    }
+
+    .quick-nav a {
+        flex: none;
+    }
+
+    .section-wrap {
+        padding: 58px 18px;
+    }
+
+    .place-grid,
+    .recommendation-grid,
+    .plan-grid,
+    .intro-facts {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-place {
+        grid-column: auto;
+        display: block;
+    }
+
+    .featured-place img {
+        height: 210px;
+        min-height: 0;
+    }
+
+    .tinted-section {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .food-photo {
+        min-height: 250px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

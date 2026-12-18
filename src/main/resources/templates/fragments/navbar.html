@@ -14,6 +14,7 @@
     <div class="nav-links">
         <a class="nav-link" th:href="@{/}">Home</a>
         <a class="nav-link" th:href="@{/holidayPicker}">Holiday picker</a>
+        <a class="nav-link" th:href="@{/passport}"> My Passport</a>
         <a class="nav-link" th:href="@{/groups}">Groups</a>
         <a class="nav-link" th:if="${pendingInviteCount != null}" th:href="@{/invites}"
            th:text="${pendingInviteCount > 0} ? 'Invites (' + ${pendingInviteCount} + ')' : 'Invites'">Invites</a>
