@@ -32,6 +32,14 @@
                     <input type="hidden" name="newOwnerId" th:value="${m.user.id}">
                     <button type="submit">Make owner</button>
                 </form>
+                <form th:if="${isOwner and m.role != 'OWNER'}"
+                      th:action="@{/groups/{id}/remove(id=${group.id})}" method="post"
+                      class="member-action"
+                      th:data-confirm="'Remove ' + ${m.user.username} + ' from this group?'"
+                      onsubmit="return confirm(this.dataset.confirm);">
+                    <input type="hidden" name="memberId" th:value="${m.user.id}">
+                    <button type="submit" class="button-danger">Remove</button>
+                </form>
             </li>
         </ul>
     </section>

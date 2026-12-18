@@ -107,4 +107,27 @@ public class GroupService {
 
         return group;
     }
+
+    /** Owner removes another member. Keeps the row (sets left_at + removed_by) for analytics. */
+    @Transactional
+    public User removeMember(Long groupId, User owner, Long memberUserId) {
+        TripGroup group = getGroupForMember(groupId, owner); // 404 if not a member
+
+        if (!group.getOwner().getId().equals(owner.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
+        if (owner.getId().equals(memberUserId)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "You can't remove yourself");
+        }
+
+        GroupMember membership = memberRepository
+                .findByGroupAndUser_IdAndLeftAtIsNull(group, memberUserId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        membership.setLeftAt(LocalDateTime.now());
+        membership.setRemovedBy(owner);
+        memberRepository.save(membership);
+
+        return membership.getUser();
+    }
 }

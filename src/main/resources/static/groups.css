@@ -623,3 +623,14 @@ body.groups-page {
 .groups-page .success.fade-out {
     opacity: 0;
 }
+
+/* Red outline style for "Remove" */
+.groups-page .member-action button.button-danger {
+    background: var(--card);
+    color: #8a2f13;
+    box-shadow: 2px 2px 0 var(--orange);
+}
+
+.groups-page .member-action button.button-danger:hover {
+    background: #fbe9e2;
+}

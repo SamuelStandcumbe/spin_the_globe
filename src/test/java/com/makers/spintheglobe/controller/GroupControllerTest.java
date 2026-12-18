@@ -296,4 +296,28 @@ class GroupControllerTest {
 
         verify(groupService, never()).transferOwnership(any(), any(), any());
     }
+    // ---------- remove member ----------
+
+    @Test
+    void ownerCanRemoveAMember() throws Exception {
+        User owner = new User("sam@example.com", true);
+        owner.setId(1L);
+        User jo = new User("jo@example.com", true);
+        jo.setId(2L);
+        when(userService.getCurrentUser(any())).thenReturn(owner);
+        when(groupService.removeMember(1L, owner, 2L)).thenReturn(jo);
+
+        mockMvc.perform(post("/groups/1/remove").param("memberId", "2")
+                        .with(oidcLogin()).with(csrf()))
+                .andExpect(redirectedUrl("/groups/1"))
+                .andExpect(flash().attribute("groupMessage", "jo@example.com was removed from the group."));
+    }
+
+    @Test
+    void removeWithoutCsrfIsBlocked() throws Exception {
+        mockMvc.perform(post("/groups/1/remove").param("memberId", "2").with(oidcLogin()))
+                .andExpect(status().isForbidden());
+
+        verify(groupService, never()).removeMember(any(), any(), any());
+    }
 }

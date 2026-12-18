@@ -64,6 +64,10 @@
     function refresh() {
         fetch(url, { headers: { "Accept": "application/json" } })
             .then(function (res) {
+                if (res.status === 404) {          // removed from the group (or it was deleted)
+                    location.href = "/groups";
+                    throw new Error("gone");
+                }
                 if (!res.ok) throw new Error("HTTP " + res.status);
                 return res.json(); // also throws if we got the login page back
             })
